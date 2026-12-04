@@ -1,0 +1,13 @@
+.integrated-history{max-width:min(var(--container),100%);margin:0 auto;padding:clamp(1rem,4vw,3rem);font-family:var(--font-body);color:var(--ink);line-height:1.7;overflow-wrap:anywhere}
+.integrated-history .history-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.integrated-history h1{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.25;margin-block:1.5rem}
+.integrated-history h2{font-size:clamp(1.2rem,2.5vw,1.6rem);line-height:1.4;margin-block:0 .75rem}
+.integrated-history h3{font-size:1rem;margin-block:1.25rem .5rem}
+.integrated-history nav,.integrated-history .history-section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(1rem,3vw,2rem);margin-block:1rem}
+.integrated-history ol,.integrated-history ul{padding-inline-start:1.5rem;list-style-position:outside}
+.integrated-history ol{list-style:decimal}.integrated-history ul{list-style:disc}
+.integrated-history p{margin-block:.75rem}
+.integrated-history a{color:var(--primary-ui);text-decoration:underline;text-underline-offset:.15em}
+.integrated-history select{font:inherit;max-width:100%;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:.4rem .65rem}
+.integrated-history :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.integrated-history .history-section{scroll-margin-top:1rem}
