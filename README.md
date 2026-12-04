@@ -80,6 +80,10 @@ npm run build
 
 [React+D1 구조 변경 기록](modern/docs/REACT_D1_REBUILD.md) · [권한 정책](modern/docs/CREATOR_RBAC.md) · [보안](modern/docs/SECURITY.md) · [운영](modern/docs/OPERATIONS.md)
 
+### 통합 개발기
+
+[한국어·English·日本語 통합 개발기](modern/docs/INTEGRATED_HISTORY.md)는 공개 소스와 이전 기록의 근거를 연결한 단일 Markdown 원천입니다. 개발 브랜치에서 `npm run history:generate`로 TSX를 생성하며 `npm run build`가 자동으로 재생성합니다. `/history`는 기존 로그인 및 학습자 등록 경계를 유지하는 읽기 화면입니다. 실제 제품 빌드와 운영 검증 전에는 배포 완료로 간주하지 않습니다.
+
 ### 저작권·교육자료
 
 이 프로젝트는 독립 GitHub 저장소로 운영되며 초기 교육자료의 출처는 [JJinMangGo/frontend-lecture](https://github.com/JJinMangGo/frontend-lecture)입니다. **독립 운영과 원저작권 이전은 별개**입니다. 원본 교사 저장소에 PR을 보내거나 원저작물에 임의 라이선스를 선언하지 않았습니다.

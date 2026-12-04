@@ -4,12 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
-    "build": "tsc --noEmit && vite build",
+    "dev": "npm run history:generate && vite dev",
+    "build": "npm run history:generate && tsc --noEmit && vite build",
     "deploy": "npm run build && wrangler deploy",
     "test": "node --test tests/*.test.mjs",
     "db:local": "wrangler d1 migrations apply frontend-lab-cms --local",
-    "db:remote": "wrangler d1 migrations apply frontend-lab-cms --remote"
+    "db:remote": "wrangler d1 migrations apply frontend-lab-cms --remote",
+    "history:generate": "node scripts/generate-history.mjs",
+    "history:check": "node scripts/generate-history.mjs --check"
   },
   "dependencies": {
     "html-react-parser": "6.1.9",

@@ -4,6 +4,7 @@ import TeacherGate from './TeacherGate'
 import MyPage,{learningJson} from './MyPage'
 import PracticeQuiz from './PracticeQuiz'
 import LessonPage from './LessonPage'
+import IntegratedHistory from './generated/IntegratedHistory'
 import './native.css'
 import GithubRepoBadge from './GithubRepoBadge'
 
@@ -70,6 +71,7 @@ function StudentApp(){
     </form></section></main>
   if(!session)return null
   const route=window.location.pathname
+  if(route==='/history'||route==='/history/')return <IntegratedHistory/>
   if(route==='/me')return <MyPage/>
   if(route.startsWith('/practice/'))return <PracticeQuiz/>
   if(route.startsWith('/learn/'))return <LessonPage/>
