@@ -1,4 +1,4 @@
-# 2026-12-04 — Integrated history implementation log
+# 2026-12-04 · Integrated history implementation log
 
 ## Scope and decisions
 
