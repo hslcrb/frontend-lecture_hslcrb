@@ -82,7 +82,7 @@ npm run build
 
 ### 통합 개발기
 
-[한국어·English·日本語 통합 개발기](modern/docs/INTEGRATED_HISTORY.md)는 공개 소스와 이전 기록의 근거를 연결한 단일 Markdown 원천입니다. 개발 브랜치에서 `npm run history:generate`로 TSX를 생성하며 `npm run build`가 자동으로 재생성합니다. `/history`는 기존 로그인 및 학습자 등록 경계를 유지하는 읽기 화면입니다. 실제 제품 빌드와 운영 검증 전에는 배포 완료로 간주하지 않습니다.
+[한국어·English·日本語 통합 개발기](modern/docs/INTEGRATED_HISTORY.md)는 공개 소스와 이전 기록의 근거를 연결한 단일 Markdown 원천입니다. 개발 브랜치에서 `npm run history:generate`로 TSX를 생성하며 `npm run build`가 자동으로 재생성합니다. `/history`는 의도적으로 Cloudflare Access 로그인 및 학습자 등록을 요구하는 읽기 전용 화면입니다. 비로그인·미등록 방문자는 열람할 수 없으며, 공개 열람은 위 Markdown 링크를 이용하세요. 인증 경계는 변경하지 않습니다. MD 문법 오류로 개발 서버 시작이 중단되면 오류에 표시된 원천 파일과 파서 메시지를 확인한 뒤 `npm run history:generate`를 다시 실행하세요. 실제 제품 빌드와 운영 검증 전에는 배포 완료로 간주하지 않습니다.
 
 ### 저작권·교육자료
 
