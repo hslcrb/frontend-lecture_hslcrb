@@ -49,7 +49,14 @@ export const output=fileURLToPath(new URL('../src/generated/IntegratedHistory.ts
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const args=process.argv.slice(2)
   if(args.length>1||(args.length===1&&args[0]!=='--check'))throw Error('Usage: generate-history.mjs [--check]')
-  const next=renderHistory(parseHistory(readFileSync(input,'utf8')))
+  const source=readFileSync(input,'utf8')
+  let sections
+  try {
+    sections=parseHistory(source)
+  } catch (error) {
+    throw new Error(`Integrated history Markdown syntax error in ${input}: ${error instanceof Error ? error.message : String(error)}`, {cause:error})
+  }
+  const next=renderHistory(sections)
   if(args[0]==='--check'){
     if(readFileSync(output,'utf8')!==next)throw Error('Stale generated history; run npm run history:generate')
     console.log('History TSX matches Markdown')
