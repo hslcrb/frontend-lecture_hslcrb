@@ -45,7 +45,7 @@ function fromAsset(request:Request,path:string):Request{
 }
 const scriptBundle=/^\/assets\/[a-zA-Z0-9_.-]+\.(?:js|css|woff2?|svg)$/
 const contentAsset=/^\/(?:ui\/[a-zA-Z0-9/_.-]+\.svg|assets\/img\/[a-zA-Z0-9/_.-]+\.(?:png|jpg|jpeg|svg|webp|gif))$/
-const reactRoute=/^(?:\/|\/index\.html|\/admin\/?|\/me\/?|\/learn\/[a-z0-9-]{3,100}\/?|\/practice\/[a-z0-9-]{3,60}\/?)$/
+const reactRoute=/^(?:\/|\/index\.html|\/admin\/?|\/me\/?|\/history\/?|\/learn\/[a-z0-9-]{3,100}\/?|\/practice\/[a-z0-9-]{3,60}\/?)$/
 
 async function lookupLegacy(url:URL,env:Env){
   const path=url.pathname
@@ -141,7 +141,7 @@ export default {
         return secure(await handleStudentLearningApi(request,env,identity))
       if(path.startsWith('/api/content/'))
         return secure(await studentContentApi(request,env))
-      if(/^\/(?:me|learn\/[a-z0-9-]{3,100}|practice\/[a-z0-9-]{3,60})\/?$/.test(path)){
+      if(/^\/(?:me|history|learn\/[a-z0-9-]{3,100}|practice\/[a-z0-9-]{3,60})\/?$/.test(path)){
         if(request.method!=='GET'&&request.method!=='HEAD')return error('허용되지 않는 요청입니다.',405)
         return secure(await env.ASSETS.fetch(fromAsset(request,'/index.html')),'text/html; charset=utf-8')
       }

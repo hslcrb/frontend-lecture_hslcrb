@@ -36,6 +36,7 @@ export default function OriginalHome({teacher}:{teacher:boolean}){
     // Only append vetted static links to the existing original navigation.
     // Avoid mutating foreign DOM implementations in Worker + browser type unions.
     const extra='<a class="nav-link" href="/me">마이페이지</a>'+
+      '<a class="nav-link" href="/history">개발기</a>'+
       (teacher?'<a class="nav-link" href="/admin">강의 관리</a>':'')
     return safe.replace(/(<nav\b[^>]*class=["'][^"']*nav-links[^"']*["'][^>]*>[\s\S]*?)(<\/nav>)/i,
       (_,begin,end)=>begin+extra+end)
